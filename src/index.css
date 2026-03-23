@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body {
+  background: #F3F1EC;
+  font-family: 'DM Sans', sans-serif;
+  color: #1A1814;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #E0DDD3;
+  border-radius: 100px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B8B4AE;
+}
+
+/* Checkbox styling */
+input[type="checkbox"] {
+  accent-color: #2E7A62;
+  cursor: pointer;
+}
+
+/* Focus ring — only for non-SVG interactive elements */
+button:focus-visible {
+  outline: 2px solid #6FA8D8;
+  outline-offset: 2px;
+}
+
+/* Suppress default focus outline on SVG bubble groups */
+svg [role="button"]:focus-visible,
+svg [role="button"]:focus {
+  outline: none;
+}
+
+/* Drag region override */
+.drag-region {
+  -webkit-app-region: drag;
+}
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Prevent text selection during bubble interaction */
+svg {
+  user-select: none;
+}

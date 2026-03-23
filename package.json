@@ -1,0 +1,62 @@
+{
+  "name": "corpus-visualizer",
+  "version": "1.0.0",
+  "description": "Local Corpus Bubble Visualizer for Stella demo booth",
+  "main": "out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build && electron-builder",
+    "build:only": "electron-vite build",
+    "preview": "electron-vite preview",
+    "rebuild": "electron-rebuild",
+    "start": "electron-vite dev",
+    "dev:renderer": "vite --port 5173"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "better-sqlite3": "^12.8.0",
+    "d3": "^7.9.0",
+    "mammoth": "^1.7.2",
+    "natural": "^6.12.0",
+    "ollama": "^0.6.3",
+    "pdf-parse": "^1.1.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zustand": "^4.5.2"
+  },
+  "devDependencies": {
+    "@types/adm-zip": "^0.5.5",
+    "@types/better-sqlite3": "^7.6.8",
+    "@types/d3": "^7.4.3",
+    "@types/natural": "^5.1.5",
+    "@types/node": "^20.12.7",
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "autoprefixer": "^10.4.19",
+    "electron": "^31.1.0",
+    "electron-builder": "^24.13.3",
+    "electron-rebuild": "^3.2.9",
+    "electron-vite": "^2.3.0",
+    "postcss": "^8.4.38",
+    "tailwindcss": "^3.4.3",
+    "typescript": "^5.4.5",
+    "vite": "^5.3.1"
+  },
+  "build": {
+    "appId": "com.stella.corpus-overview",
+    "productName": "Corpus Overview",
+    "mac": {
+      "target": "dmg",
+      "icon": "resources/icon.icns",
+      "category": "public.app-category.productivity"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*"
+    ],
+    "extraResources": [
+      "resources/**/*"
+    ]
+  }
+}

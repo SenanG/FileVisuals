@@ -1,0 +1,21 @@
+{
+  "include": [
+    "electron-vite.config.*",
+    "electron/**/*"
+  ],
+  "compilerOptions": {
+    "composite": true,
+    "lib": ["ES2022"],
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "strict": true,
+    "skipLibCheck": true,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "outDir": "dist-electron",
+    "types": ["node"]
+  }
+}
