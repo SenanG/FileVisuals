@@ -168,6 +168,7 @@ ipcMain.handle('corpus:scanFolders', async (_event, dirs: string[]) => {
 })
 
 ipcMain.handle('corpus:processCorpus', async (event, sessionId: number, fileIds: number[]) => {
+  try {
   const allFiles = getFilesForSession(sessionId)
   const selectedFiles = allFiles.filter((f) => fileIds.includes(f.id))
 
@@ -260,6 +261,17 @@ ipcMain.handle('corpus:processCorpus', async (event, sessionId: number, fileIds:
     progress: 100,
     detail: `${total} files processed`,
   })
+  } catch (err) {
+    console.error('[processCorpus] Error:', err)
+    try {
+      event.sender.send('corpus:progress', {
+        step: 'Error',
+        progress: -1,
+        detail: String(err),
+      })
+    } catch { /* window may be closed */ }
+    throw err
+  }
 })
 
 ipcMain.handle('corpus:getCategories', async (_event, sessionId: number) => {

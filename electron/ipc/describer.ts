@@ -58,12 +58,18 @@ Type: ${extension.replace('.', '').toUpperCase()}${stemHint ? `\nKey clues: ${st
 Short label:`
 
   try {
-    const response = await ollama.generate({
-      model: selectedModel,
-      prompt,
-      stream: false,
-      options: { temperature: 0.2, num_predict: 50, stop: ['\n', '.'] },
-    })
+    const timeout = new Promise<never>((_, reject) =>
+      setTimeout(() => reject(new Error('timeout')), 10000)
+    )
+    const response = await Promise.race([
+      ollama.generate({
+        model: selectedModel,
+        prompt,
+        stream: false,
+        options: { temperature: 0.2, num_predict: 50, stop: ['\n', '.'] },
+      }),
+      timeout,
+    ])
     const text = response.response?.trim()
     if (!text || text.length < 5) return null
     // Ensure it ends cleanly
